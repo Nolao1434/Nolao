@@ -1,0 +1,53 @@
+---
+layout: post
+title:  "Hello?"
+image: /assets/images/img1.png
+---
+
+Damm, this is probably the first time I am writing a blog and idk how to start. Maybe I should give some context no?
+
+Yesterday, I participated for the second time in Southwestern Europe Regional Contest (also known as SWERC). I was expecting that, after a whole year, my team could perform better other teams from my country and also get a better rank than last year. But the opposite actually happened.
+
+# Why this blog? 
+
+This were the results from the SWERC I participated yesterday (pick only the teams from my country): 
+
+![SWERC 2025]({{ page.image | relative_url }})
+
+My team (which is HylomorphismUM) kinda performed badly, without any chance of beating the teams from UPorto or IOIers from IST. And at the end we end up 89th place.
+
+If this wasn't the only L I collected, at the national ICPC contest I managed to lose medal by one rank, which pissed me a lot.
+
+Look at the past, maybe I can understand these results. I felt I didn't work enought to fix my weak spots (typing fast, dealing under pressure, etc) and I could have practice a little more. 
+
+Maybe if I have done that, things would be different and this is the first mistake I am going to fix now. 
+
+And thats why I decided to write this blog, as a **commitment to myself to improve in this**.
+
+# How is this going to work?
+
+I don't know actually.
+
+You can expect to find english mistakes along my posts since my english sucks and very random posts about this cp journey and my life ig.
+
+Maybe I will make one or two posts per week, depending on my desire for that. 
+
+# Goals
+
+Finally, I just want to place some goals I want to accomplish until next SWERC. The main ones are:
+
+1. Become CM on codeforces.
+2. Silver medal at next MIUP (Portugal ICPC).
+3. Get top 40 at SWERC.
+
+I have thought about moving university to form a better team, but due to financial + personal reasons I don't think this will be possible. That's why I decided **I will fight for these goals alone**.
+
+Of course, this is not going to be easy. My country has a lot of good CPers and the future is very uncertain if I will take ICPC next year. But despite all of that and despite what can go wrong, I have these main factors that drive me to get better:
+
+1. I love problem-solving.
+2. I want to become better at CP.
+3. **I hate losing**.
+
+All I want, despite all these goals, is to become better and improve myself so in the future I can help my parents for what they have done to me.
+
+Thank you <3
