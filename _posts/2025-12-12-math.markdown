@@ -1,0 +1,156 @@
+---
+layout: post
+title:  "Math and CP"
+---
+
+It's been a while since I haven't done a post (blame my uni exams T-T), but I found the opportunity to write something that makes me a bit pissed when I remember it, but it tough me a great lesson.
+
+
+# Problem J: Jewels Building
+
+During the contest at 2025 SWERC, after my team managed to solve problems D,E,F, I got attracted by the [problem J](https://codeforces.com/gym/106225/problem/J), which has a very innocent statement:
+
+***
+
+You are playing a fantasy game where you start with a row of $n$ power crystals. The $i$-th crystal has energy level $a_i$.
+You can perform the following operation any number of times:
+ - Choose a consecutive group of identical crystals, that is, choose $l$ and $r$ ($1 \leq l \leq r \leq n$) such that $a_l=a_{l+1}=...=a_r$;
+ - Fuse them into a single crystal whose energy becomes $r−l+1$, obtaining the new sequence $[a_1,...,a_{l−1},r−l+1,a_{r+1},...,a_n]$.
+
+Note that you may also choose $l=r$.
+You want to craft a specific configuration of crystals with energy levels $b_1,...,b_m$. 
+
+Determine whether it is possible.
+
+***
+
+What I pretend here is to share my thought process during the contest and *why* I failed to solve this at the time.
+ 
+# Exploration
+
+A nice start is to pick up example tests and play around with them. I always do that to get some "intuition" about the structure of the problem. 
+
+After doing that, I was very certain the problem could be solved with some DP, since it becomes notorious that, if such a sequence of operations exists, there is  *mapping* for between disjoint subarrays of a to elements on $b$ (see image below).
+
+So the first DP I stated was
+
+DP[i][j] $:=$ $1$ if its possible with a sequence of operations to transform first $i$ elements of $a$ to the first $j$ element of $b$, otherwise $0$.
+
+Just by stating this DP, its still not clear how we will build the **transitions** of this DP. And **transitions** will be the main protagonist of the following steps.
+
+# Thinking about transitions = Win
+
+A few days before 2025 SWERC, I was talking to yxzsswx (CPer from Brazil) on Discord about the problem [Coding Companies](https://cses.fi/problemset/task/1665) from CSES problemset. 
+
+And he gave me an advice that changed a lot how to think on DP problems. This advice is to **think about transitions first**. 
+
+By transitions, I will quote what yxzsswx said because it fits very well.
+
+> Something looser than what you are thinking about.
+> For example, in the knapsack, the transition is: is this item inside the knapsack or not.
+
+So, instead of trying to define the dp and its states right away, **start thinking about transitions first!**
+
+It feels weird at first glance because how are we going to think about transitions first if we don't know what are the states of the DP, but with the definition of yxzsswx, it turns out thinking about transitions is just **thinking about the structure of the problem!**
+
+Makes sense because transitions basically encode the *gene* of a *recursive problem* and once you get it, its just a matter of implementation.
+
+Of course, during the contest I had that insight in mind and decided to apply it in this problem.
+
+# Defining transitions
+
+Ok so, I had this definition of DP but I still haven't figured out how to connect the states. Thats where I decided explore the nature of the operations.
+
+A thing I noticed quickly is that you can think about the problem **back-wards**. For example, suppose we can turn an array $a$ to an array $b$ using such operations. If we take a look at the operations carefully and thinking about them in a back-wards way, we have the following options if we start with element $y$ on $b$:
+
+ - $y$ is an element of $a$
+ - $y$ was created by fusing $y$ consecutive copies of some integer $x$.
+
+Ok so, with this new operation, we are interested to see if we can go from array $b$ to array $a$
+
+After finding this, I started to explore this *new* operation with some examples and thats where I got myself stuck. 
+
+The reason why is that with this new operation I have multiple possibilities of arrays I can create from a single $b_i$ (because $x$ can be any positive integer) and this made me give up with this approach...  WHY SO DUMB!
+
+This was the **real reason** why I failed to solve the problem, because I didn't go further with that approach and the reason why is the **mentality during the contest**.
+
+# Be prepared for anything!
+
+Since SWERC 2024, I thought ICPC contests are a bit different compared to usual Codeforces contests, because ICPC is more about implementation skills and knowing some algorithms than in Codeforces, which is more like *guessforces*, math mentality, etc. 
+
+With that in mind, I came to SWERC 2025 thinking that most of the problems would be implementation/algo alike but it turned out it was actually the opposite and that caught me off guard. Even problem B (which I also couldn't solve), requires the same mentality someone uses in Codeforces.
+
+Because of that, my *math mode* was kinda disabled during the contest and that made me fail so hard. I even remember at SWERC talking to a team member from UPorto and he told me something like:
+
+> Man, TheScrasse is one of the authors of the contest. He has done a lot of contests in Codeforces. Its very likely that theres going to be a *guess/math* problem this contest.
+
+He couldn't be more right and I didn't paid attention.
+
+With this, I realized that being good at CP also requires a strong mathematical thinking, a thinking someone uses mostly to attack IMO problems for example, especially combinatorics.
+
+With this lesson, lets then activate our *math mode*. How do we finish this problem?
+
+# Math for the win!
+
+It turns out that this new operation we created before is very powerful because of the following claim:
+
+**Claim 1**: From a given element $b_i$ on $b$, we can create any array with size at least $b_i$.
+
+**Proof (informal)**: It turns out that we can map $b_i$ to $b_i$ copies of $1$s and then each $1$ can be mapped to any positive integer $x$ such that $x$ makes the final array or $x$ is used to create more copies, allowing us to create a more larger array.
+
+This is key! I later found this claim when I was upsolving the problem and indeed it kills the problem because it holds **the core key of the transition of our DP**!
+
+# Solution
+
+Ok its time to kill this problem!
+
+With claim 1, it becomes notorious what is our transition: **we can transform $b_i$ to any array of length at least $b_i$ or simply don't transform $b_i$**.
+
+And it turns out this transition is pretty similar to the transition we use in the **longest increasing subsequence problem**.
+
+With that in mind and with our definition of DP we have done before, we can build the following recursive relation:
+
+$$DP[i][j] =  
+\begin{cases} 
+ DP[i-1][j-1], & a[i]=b[j] \\
+ \max_{0\leq k \leq i-b[i]} DP[k][j-1], & \text{otherwise} 
+ \end{cases} $$
+
+So, the first branch basically tells that **we don't choose to map $b_j$** and second branch tells that **we are mapping $b_j$ to a suffix of $a[0,...,i]$**, where such suffix has length at least $b_j$.
+
+And turns out the code is very short!
+
+```cpp
+void solve(){
+    ll n,m; cin >> n >> m;
+    vector<ll> a(n,0); f(i,0,n) cin >> a[i];
+    vector<ll> b(m,0); f(i,0,m) cin >> b[i];
+
+    vector<vector<ll>> dp(n+1,vector<ll>(m+1,0));
+    dp[0][0]=1;
+
+    ll found = 0;
+    f(j,1,m+1){
+        ll cur = -1;
+        f(i,1,n+1){
+            if(a[i-1]==b[j-1]) dp[i][j] = dp[i-1][j-1]; // dont map b_j
+            if(0<=found && found <= i-b[j-1]) dp[i][j] = dp[found][j-1]; // map b_j
+            if(dp[i][j] && cur==-1) cur = i;
+        }
+        found = cur;
+    }
+
+    cout << (dp[n][m]?"YES":"NO") << '\n';
+}
+```
+
+It is in such moments that *you just gotta love DP man*.
+
+# Conclusion
+
+I found this problem very special to me. Not only because of its simplicity but because of the lesson it though me. 
+
+Thinking about transitions is mainly **use your mathematical reasoning to find the *gene/structure of the problem* to later break it down** in separate components (states).
+
+Oh man, I loved writing this post.
+Thank you TheScrasse for this problem <3
